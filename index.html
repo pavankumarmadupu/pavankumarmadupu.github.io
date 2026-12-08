@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pavan.repo</title>
+<meta name="claude:search" content="A one-page portfolio site for an AI video maker, editor and analyst. A WebGL ring of carousel slides and a playing film open the page; below are a 3D tilted film screen, a cover-flow of carousels, layered reel frames, spinning image cubes for services, an isometric process stack, and a contact form beside an Instagram link. Dark night ground with chroma-key blue and a red record light.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a cinematic studio reel, few words, images first
+   IDEA a screening room: pieces float in 3D space like monitors and prints on a stage
+   PICTURE a WebGL ring of real carousel slides around a playing film; every section gets its own 3D object built from real work
+   COLOUR night ground #05071a, chroma-key blue #1238ff fields, white ink, tally red #ff3b2f
+   TYPE Archivo expanded 900 for display, Archivo for the few words
+   LAYOUT full-bleed 3D hero with name in the lower corner; image-led bands below; phone stacks with 3D kept light */
+:root{color-scheme:dark;--bg:#05071a;--ink:#f1f3ff;--soft:#a3abd3;--key:#1238ff;--red:#ff3b2f;--panel:#0d1233}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img,video{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,8vw,120px) max(5vw,16px)}
+h1,h2,h3{font-stretch:125%;font-weight:900;letter-spacing:-.03em;line-height:1;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,6vw,84px)}
+h3{font-size:20px;font-weight:800}
+.sub{color:var(--soft);font-size:18px;margin:14px 0 0;max-width:40ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:700 16px Archivo,sans-serif;text-decoration:none;border:2px solid currentColor;background:none;color:inherit;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.solid{background:#fff;color:var(--key);border-color:#fff}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(255,59,47,.3);flex:none;display:inline-block}
+nav{position:fixed;top:0;left:0;right:0;z-index:30;padding:14px max(5vw,16px);display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:linear-gradient(rgba(5,7,26,.85),rgba(5,7,26,0))}
+.logo{font-stretch:125%;font-weight:900;font-size:21px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo b{color:#8ea0ff}
+nav ul{display:flex;gap:6px 22px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
+nav ul a{text-decoration:none;font-weight:600;opacity:.85}
+nav ul a:hover{opacity:1}
+.hero{position:relative;height:min(100svh,920px);min-height:560px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#12207a 0%,#05071a 62%)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;gap:16px;perspective:900px}
+.fallback img{width:18vw;max-width:220px;border-radius:10px;transform:rotateY(var(--r));box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.nogl .fallback{display:flex}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(rgba(5,7,26,0),rgba(5,7,26,.85));pointer-events:none}
+.htext{z-index:2;position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:clamp(28px,6vh,64px);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;pointer-events:none}
+.htext>*{pointer-events:auto}
+.htext h1{font-size:clamp(40px,11vw,170px);text-shadow:0 10px 40px rgba(0,0,0,.6)}
+.htext h1 b{color:#8ea0ff}
+.htext p{margin:10px 0 0;font-size:clamp(17px,1.6vw,22px);font-weight:600}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.film{background:var(--key)}
+.film .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:40px;align-items:center}
+.stage{perspective:1400px}
+.screen{position:relative;border-radius:16px;background:#000;padding:12px;transform:rotateY(-14deg) rotateX(6deg);transform-style:preserve-3d;box-shadow:-40px 50px 80px rgba(0,0,30,.55);transition:transform .25s ease-out}
+.screen video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#000}
+.film .tag{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:16px}
+.film .sub{color:#dfe5ff}
+.film h2{font-size:clamp(34px,4.2vw,58px)}
+.flow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px calc(50% - 150px) 60px;perspective:1200px;scrollbar-width:none}
+.flow::-webkit-scrollbar{display:none}
+.flow figure{flex:none;width:300px;margin:0 -30px;scroll-snap-align:center;transform-style:preserve-3d;transition:transform .2s linear}
+.flow img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;box-shadow:0 40px 70px rgba(0,0,0,.6)}
+.fbar{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.arrows{display:flex;gap:10px}
+.arrows button{width:52px;height:52px;border-radius:50%;border:2px solid #fff;background:none;color:#fff;font-size:22px;cursor:pointer}
+.reels .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}
+.depth{position:relative;aspect-ratio:4/3;perspective:1000px}
+.layers{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .2s ease-out;transform:rotateX(8deg) rotateY(-16deg)}
+.layers img{position:absolute;object-fit:cover;border-radius:12px;box-shadow:0 30px 60px rgba(0,0,0,.6);border:4px solid #fff}
+.rl{display:flex;flex-direction:column;gap:10px;margin-top:26px}
+.rl a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border-radius:12px;background:var(--panel);text-decoration:none;font-weight:700}
+.rl a span{color:var(--red)}
+.svc{background:#0a0f2b}
+.svcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:44px}
+.s{text-align:center}
+.cubebox{height:220px;perspective:800px;display:grid;place-items:center}
+.cube{width:140px;height:140px;position:relative;transform-style:preserve-3d;animation:spin 14s linear infinite}
+.s:nth-child(2) .cube{animation-duration:17s;animation-direction:reverse}
+.s:nth-child(3) .cube{animation-duration:20s}
+.cube img{position:absolute;inset:0;width:140px;height:140px;object-fit:cover;border:2px solid #fff}
+.cube img:nth-child(1){transform:translateZ(70px)}
+.cube img:nth-child(2){transform:rotateY(90deg) translateZ(70px)}
+.cube img:nth-child(3){transform:rotateY(180deg) translateZ(70px)}
+.cube img:nth-child(4){transform:rotateY(-90deg) translateZ(70px)}
+.cube img:nth-child(5){transform:rotateX(90deg) translateZ(70px)}
+.cube img:nth-child(6){transform:rotateX(-90deg) translateZ(70px)}
+@keyframes spin{from{transform:rotateX(-18deg) rotateY(0)}to{transform:rotateX(-18deg) rotateY(360deg)}}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px}
+.chips span{background:var(--panel);border-radius:999px;padding:6px 12px;font-size:14px;color:var(--soft)}
+.proc .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:center}
+.iso{height:440px;perspective:1600px;display:grid;place-items:center}
+.stack{position:relative;width:300px;height:200px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-38deg)}
+.pl{position:absolute;inset:0;border-radius:14px;display:flex;align-items:flex-end;padding:16px 20px;font:900 26px/1 Archivo,sans-serif;font-stretch:125%;transform:translateZ(calc(var(--i)*58px));transition:transform .3s;box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,-12px 18px 30px rgba(0,0,0,.45)}
+.pl:hover,.pl.on{transform:translateZ(calc(var(--i)*58px + 34px))}
+.pl small{display:block;font:600 14px Archivo,sans-serif;opacity:.8;margin-top:6px}
+.steps{display:grid;gap:12px;margin-top:26px;list-style:none;padding:0}
+.steps li{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-weight:700;font-size:19px;cursor:default}
+.steps i{width:14px;height:14px;border-radius:4px;flex:none}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.phone{perspective:1200px;display:grid;place-items:center}
+.phone .ph{width:min(320px,80%);border-radius:36px;padding:12px;background:#111;transform:rotateY(18deg) rotateX(4deg) rotateZ(-2deg);box-shadow:40px 50px 80px rgba(0,0,0,.6),inset 0 0 0 2px #333;transition:transform .25s ease-out}
+.phone img{border-radius:26px;width:100%}
+.coin{width:84px;height:84px;border-radius:50%;overflow:hidden;animation:flip 6s ease-in-out infinite;margin-bottom:22px;box-shadow:0 0 0 3px #fff}
+@keyframes flip{0%,100%{transform:rotateY(-25deg)}50%{transform:rotateY(25deg)}}
+.about p{font-size:19px;max-width:40ch;color:var(--soft)}
+.contact{position:relative;overflow:hidden;background:var(--key);text-align:center;padding:clamp(90px,12vw,170px) max(5vw,16px)}
+.floaters{position:absolute;inset:0;perspective:900px;pointer-events:none}
+.floaters img{opacity:.5;position:absolute;width:clamp(90px,13vw,180px);border-radius:10px;box-shadow:0 30px 60px rgba(0,0,40,.5);animation:bob 7s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotateY(var(--ry)) rotateX(8deg)}50%{transform:translateY(-18px) rotateY(calc(var(--ry)*-1)) rotateX(8deg)}}
+.contact .in{position:relative;z-index:2;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 56px;align-items:center;text-align:left}
+.ask{display:grid;gap:24px;justify-items:start}
+form{background:rgba(5,7,26,.82);backdrop-filter:blur(6px);border-radius:18px;padding:22px;display:grid;gap:12px;transform:perspective(1200px) rotateY(-8deg);box-shadow:-30px 40px 70px rgba(0,0,40,.5)}
+label{display:grid;gap:6px;font-weight:600;font-size:14px}
+input,select,textarea{font:16px Archivo,sans-serif;padding:12px 14px;border-radius:10px;border:2px solid #2a3ad0;background:#0d1233;color:#fff}
+textarea{min-height:100px;resize:vertical}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+form button{min-height:48px;border:0;border-radius:999px;background:#fff;color:var(--key);font:800 16px Archivo,sans-serif;cursor:pointer}
+form button:disabled{opacity:.6}
+#fmsg{margin:0;font-size:15px;min-height:1.5em}
+#fmsg.ok{color:#7dffb5}#fmsg.err{color:#ffb0aa}
+@media(max-width:900px){.contact .in{grid-template-columns:minmax(0,1fr)}form{transform:none}}
+.contact h2{font-size:clamp(40px,5.6vw,84px);max-width:12ch;text-shadow:0 8px 30px rgba(0,0,40,.5)}
+footer{padding:26px max(5vw,16px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--soft)}
+@media(max-width:900px){.film .wrap,.reels .wrap,.proc .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}.svcs{grid-template-columns:minmax(0,1fr)}.iso{height:340px}.stack{width:240px;height:160px}.pl{font-size:20px}}
+@media(max-width:600px){nav ul{margin-left:0;width:100%;gap:4px 16px;font-size:15px}.flow{padding-inline:calc(50% - 110px)}.flow figure{width:220px;margin:0 -20px}.floaters img:nth-child(n+4){display:none}.screen{transform:rotateY(-8deg) rotateX(4deg)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cube,.coin,.floaters img{animation:none}.cube{transform:rotateX(-18deg) rotateY(-30deg)}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#top"><span class="dot"></span><span>pavan<b>.repo</b></span></a>
+  <ul><li><a href="#film">Film</a></li><li><a href="#carousels">Carousels</a></li><li><a href="#reels">Reels</a></li><li><a href="#services">Services</a></li><li><a href="#contact">Contact</a></li></ul>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="gl" aria-label="A ring of carousel slides floating around a playing film"></canvas>
+  <div class="fallback" aria-hidden="true"><img src="assets/case1.webp" alt="" style="--r:30deg"><img src="assets/brief1.webp" alt="" style="--r:0deg"><img src="assets/signal.webp" alt="" style="--r:-30deg"></div>
+  <div class="htext">
+    <div><h1>pavan<b>.repo</b></h1><p>AI video maker, editor and analyser.</p></div>
+    <div class="ctas"><a class="btn solid" href="#film">Watch the film</a><a class="btn" href="#carousels">See the work</a></div>
+  </div>
+</header>
+
+<section class="band film" id="film"><div class="wrap">
+  <div>
+    <div class="tag"><span class="dot"></span>Short film</div>
+    <h2>Classified Shadows</h2>
+    <p class="sub">Case File 001.</p>
+    <p style="margin-top:26px"><button class="btn solid" id="full" type="button">Play with sound</button></p>
+  </div>
+  <div class="stage"><div class="screen" id="scr"><video id="vid" src="assets/loop.mp4" poster="assets/poster.jpg" autoplay muted loop playsinline></video></div></div>
+</div></section>
+
+<section class="band" id="carousels" style="padding-bottom:20px"><div class="wrap fbar">
+  <div><h2>Carousels</h2><p class="sub">Slides made for Unfold IQ.</p></div>
+  <div class="arrows"><button type="button" id="prev" aria-label="Previous">←</button><button type="button" id="next" aria-label="Next">→</button></div>
+</div></section>
+<div class="flow" id="flow" tabindex="0" aria-label="Carousel slides"></div>
+
+<section class="band reels" id="reels"><div class="wrap">
+  <div class="depth" id="depth"><div class="layers" id="layers"></div></div>
+  <div>
+    <h2>Reels</h2>
+    <p class="sub">Telugu stories of places and pilgrimages.</p>
+    <div class="rl">
+      <a href="https://www.instagram.com/reel/Dgjlk9Nzx4d/" target="_blank" rel="noopener">Rivers of Telangana <span>▶</span></a>
+      <a href="https://www.instagram.com/reel/DgiAMaQqGUj/" target="_blank" rel="noopener">Bansilalpet Stepwell <span>▶</span></a>
+      <a href="#reels">Sabarimala <span>●</span></a>
+    </div>
+  </div>
+</div></section>
+
+<section class="band svc" id="services"><div class="wrap">
+  <h2>What I do</h2>
+  <div class="svcs" id="svcs"></div>
+</div></section>
+
+<section class="band proc"><div class="wrap">
+  <div class="iso"><div class="stack" id="stack"></div></div>
+  <div><h2>How it's made</h2><ul class="steps" id="steps"></ul></div>
+</div></section>
+
+<section class="band about"><div class="wrap">
+  <div>
+    <div class="coin"><img src="assets/mark.webp" alt="Unfold IQ mark"></div>
+    <h2>Hi, I'm Pavan.</h2>
+    <p>I make AI video, cut it tight, and read the numbers to make the next one better. I run <a href="https://www.instagram.com/unfold_iq/" target="_blank" rel="noopener">@unfold_iq</a>.</p>
+  </div>
+  <div class="phone"><div class="ph" id="ph"><img src="assets/grid.webp" alt="Unfold IQ Instagram grid"></div></div>
+</div></section>
+
+<section class="contact" id="contact">
+  <div class="floaters" id="float"></div>
+  <div class="in">
+    <div class="ask">
+      <h2>Let's make your next video.</h2>
+      <a class="btn solid" href="https://www.instagram.com/unfold_iq/" target="_blank" rel="noopener">Message on Instagram</a>
+    </div>
+    <form id="f" novalidate>
+      <label for="fn">Name<input id="fn" name="name" required autocomplete="name"></label>
+      <label for="fc">Email or Instagram<input id="fc" name="contact" required autocomplete="email"></label>
+      <label for="fs">Service<select id="fs" name="service"><option>AI video creation</option><option>Editing</option><option>Video analysis</option><option>All three</option></select></label>
+      <label for="fb">Brief<textarea id="fb" name="brief" required placeholder="A 30 second launch reel in Telugu"></textarea></label>
+      <input name="website" id="fw" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+      <button type="submit" id="fsend">Send</button>
+      <p id="fmsg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer><a class="logo" href="#top"><span class="dot"></span>pavan.repo</a><span>© 2026 Pavan Kumar</span></footer>
+
+<script src="assets/three.min.js"></script>
+<script>
+{
+const A=n=>"assets/"+n+".webp";
+const SL=["case1","brief1","signal","ledger","case3","brief4","ground","panorama","case6","brief3","lvm3"];
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $=id=>document.getElementById(id);
+const flow=$("flow");
+flow.innerHTML=SL.map(n=>`<figure><img src="${A(n)}" alt="Unfold IQ carousel slide" loading="lazy"></figure>`).join("");
+const figs=[...flow.children];
+const cf=()=>{const c=flow.scrollLeft+flow.clientWidth/2;figs.forEach(f=>{const m=f.offsetLeft+f.offsetWidth/2,d=Math.max(-1.6,Math.min(1.6,(m-c)/f.offsetWidth));f.style.transform=`translateZ(${-Math.abs(d)*160}px) rotateY(${-d*38}deg)`;f.style.zIndex=100-Math.round(Math.abs(d)*10)})};
+flow.addEventListener("scroll",()=>requestAnimationFrame(cf),{passive:true});
+const step=k=>{const w=figs[0].offsetWidth+parseFloat(getComputedStyle(figs[0]).marginLeft)*2;flow.scrollBy({left:k*w,behavior:RM?"auto":"smooth"})};
+$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
+flow.addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
+const roF=new ResizeObserver(cf);roF.observe(flow);
+requestAnimationFrame(()=>{flow.scrollLeft=(flow.scrollWidth-flow.clientWidth)/2;cf()});
+const L=[["sab4",4,6,34,70,0],["sab1",30,0,56,52,60],["sab3",52,40,46,42,120],["sab2",8,56,44,38,180],["sab5",60,4,38,30,240]];
+$("layers").innerHTML=L.map(l=>`<img src="${A(l[0])}" alt="Frame from the Sabarimala reel" loading="lazy" style="left:${l[1]}%;top:${l[2]}%;width:${l[3]}%;height:${l[4]}%;transform:translateZ(${l[5]}px)">`).join("");
+const tilt=(box,el,base,amt)=>{if(RM||!box)return;box.addEventListener("pointermove",e=>{const r=box.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=base(x*amt,-y*amt)});box.addEventListener("pointerleave",()=>el.style.transform="")};
+tilt($("depth"),$("layers"),(x,y)=>`rotateX(${8+y}deg) rotateY(${-16+x}deg)`,24);
+tilt($("film"),$("scr"),(x,y)=>`rotateY(${-14+x}deg) rotateX(${6+y}deg)`,16);
+tilt(document.querySelector(".phone"),$("ph"),(x,y)=>`rotateY(${18+x}deg) rotateX(${4+y}deg)`,20);
+const v=$("vid");
+$("full").onclick=()=>{if(v.src.indexOf("case-file-001")<0){v.src="assets/case-file-001.mp4";v.loop=false;v.controls=true;v.muted=false;v.play().catch(()=>{});$("full").textContent="Back to preview"}else{v.src="assets/loop.mp4";v.loop=true;v.controls=false;v.muted=true;v.play().catch(()=>{});$("full").textContent="Play with sound"}};
+const S=[["AI video creation",["case1","lvm3","signal","brief1","ground","ledger"],["Concepts","AI scenes","Voiceover"]],["Editing",["sab1","sab3","sab2","sab5","sab4","sab1"],["Reels","Captions","Sound"]],["Video analysis",["brief4","case3","case6","brief3","panorama","signal"],["Retention","Hooks","Next cut"]]];
+$("svcs").innerHTML=S.map(s=>`<div class="s"><div class="cubebox"><div class="cube">${s[1].map(n=>`<img src="${A(n)}" alt="" loading="lazy">`).join("")}</div></div><h3>${s[0]}</h3><div class="chips">${s[2].map(c=>`<span>${c}</span>`).join("")}</div></div>`).join("");
+const P=[["Brief","Audience and feeling","#2a3ad0"],["Generate","Script, AI shots, voice","#5b2bd6"],["Cut","Edit, captions, sound","#1238ff"],["Read","Retention, next cut","#ff3b2f"]];
+$("stack").innerHTML=P.map((p,i)=>`<div class="pl" data-i="${i}" style="--i:${i};background:${p[2]}"><div>${p[0]}<small>${p[1]}</small></div></div>`).join("");
+$("steps").innerHTML=P.map((p,i)=>`<li data-i="${i}"><i style="background:${p[2]}"></i>${p[0]}<span style="color:var(--soft);font-weight:500;font-size:16px">${p[1]}</span></li>`).join("");
+document.querySelectorAll("#steps li").forEach(li=>{li.onmouseenter=()=>document.querySelector(`.pl[data-i="${li.dataset.i}"]`).classList.add("on");li.onmouseleave=()=>document.querySelectorAll(".pl").forEach(p=>p.classList.remove("on"))});
+const F=[["brief1",90,6,-24],["case1",66,-8,-20],["signal",92,68,-18],["ledger",-4,-10,24],["ground",44,84,10],["lvm3",-3,80,18]];
+$("float").innerHTML=F.map(f=>`<img src="${A(f[0])}" alt="" style="left:${f[1]}%;top:${f[2]}%;--ry:${f[3]}deg;animation-delay:${f[3]/10}s">`).join("");
+const SCRIPT_URL="";
+const fm=$("f"),msg=$("fmsg"),sb=$("fsend");
+const say=(t,c)=>{msg.textContent=t;msg.className=c};
+fm.addEventListener("submit",async e=>{e.preventDefault();
+ const d=new FormData(fm);if(!String(d.get("name")).trim()||!String(d.get("contact")).trim()||!String(d.get("brief")).trim()){say("Please fill in your name, contact and brief.","err");return}
+ const dm="Couldn't send from here. Please message @unfold_iq on Instagram instead.";
+ if(!SCRIPT_URL){say(dm,"err");return}
+ sb.disabled=true;say("Sending…","");
+ try{await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",body:new URLSearchParams(d)});fm.reset();say("Thanks, your message is in. I'll reply soon.","ok")}catch(err){say(dm,"err")}
+ sb.disabled=false});
+const cv=$("gl"),hero=$("top");
+let ok=false;
+try{if(window.THREE){
+ const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio));R.outputEncoding=THREE.sRGBEncoding;
+ const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,1,.1,100);cam.position.set(0,.4,12);
+ const TL=new THREE.TextureLoader(),ring=new THREE.Group();sc.add(ring);
+ const N=SL.length,Rr=6.4;ring.rotation.x=-.16;ring.position.y=.6;
+ SL.forEach((n,i)=>{const t=TL.load(A(n));t.encoding=THREE.sRGBEncoding;const m=new THREE.Mesh(new THREE.PlaneGeometry(1.7,2.125),new THREE.MeshBasicMaterial({map:t,side:THREE.DoubleSide}));const a=i/N*Math.PI*2;m.position.set(Math.sin(a)*Rr,Math.sin(i*1.7)*.7,Math.cos(a)*Rr);m.lookAt(0,m.position.y,0);m.rotateY(Math.PI);ring.add(m)});
+ const vt=new THREE.VideoTexture(v);vt.encoding=THREE.sRGBEncoding;
+ const vg=new THREE.Group();sc.add(vg);vg.position.y=.5;
+ const scrn=new THREE.Mesh(new THREE.PlaneGeometry(5.2,2.925),new THREE.MeshBasicMaterial({map:vt}));vg.add(scrn);
+ const frame=new THREE.Mesh(new THREE.BoxGeometry(5.5,3.2,.12),new THREE.MeshBasicMaterial({color:0x1238ff}));frame.position.z=-.08;vg.add(frame);
+ const glow=new THREE.Mesh(new THREE.PlaneGeometry(9,5.5),new THREE.MeshBasicMaterial({color:0x1238ff,transparent:true,opacity:.16}));glow.position.z=-.7;vg.add(glow);
+ const pg=new THREE.BufferGeometry(),pp=[];let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<500;i++)pp.push((r()-.5)*40,(r()-.5)*24,(r()-.5)*30-6);pg.setAttribute("position",new THREE.Float32BufferAttribute(pp,3));sc.add(new THREE.Points(pg,new THREE.PointsMaterial({color:0x8ea0ff,size:.05})));
+ const floor=new THREE.GridHelper(40,40,0x1238ff,0x1a2470);floor.position.y=-2.6;sc.add(floor);
+ let mx=0,my=0;hero.addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+ const size=()=>{const w=hero.clientWidth,h=hero.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w<700?17:12;cam.updateProjectionMatrix()};
+ const roH=new ResizeObserver(size);roH.observe(hero);size();
+ let vis=true;const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting});io.observe(hero);
+ const tick=t=>{if(vis){ring.rotation.y=RM?.3:t*.00012+.26;vg.rotation.y+=(mx*.3-vg.rotation.y)*.05;cam.position.x+=(mx*1.6-cam.position.x)*.05;cam.position.y+=(.4-my-cam.position.y)*.05;cam.lookAt(0,.3,0);R.render(sc,cam)}requestAnimationFrame(tick)};
+ requestAnimationFrame(tick);ok=true}}catch(err){ok=false}
+if(!ok)hero.classList.add("nogl");
+}
+</script>
+</body>
+</html>
