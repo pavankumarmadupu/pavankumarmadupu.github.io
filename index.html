@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>pavan.repo</title>
-<meta name="claude:search" content="A one-page portfolio site for an AI video maker, editor and analyst. A WebGL ring of carousel slides and a playing film open the page; below are a 3D tilted film screen, a cover-flow of carousels, layered reel frames, spinning image cubes for services, an isometric process stack, and a contact form beside an Instagram link. Dark night ground with chroma-key blue and a red record light.">
+<meta name="claude:search" content="A one-page portfolio site for an AI video maker, editor and analyst. A WebGL ring of carousel slides and a playing film open the page; below are a 3D tilted film screen, a a featured 3D cafe website shown on a laptop and phone, a cover-flow of carousels, layered reel frames, spinning image cubes for services, an isometric process stack, and a contact form beside an Instagram link. Dark night ground with chroma-key blue and a red record light.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
@@ -57,6 +57,23 @@ nav ul a:hover{opacity:1}
 .screen video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#000}
 .film .tag{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:16px}
 .film .sub{color:#dfe5ff}
+.web{background:radial-gradient(ellipse at 70% 50%,#3a2418 0%,#05071a 65%)}
+.web .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px;align-items:center}
+.web .tag{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:16px}
+.web h2{font-size:clamp(34px,4.2vw,58px)}
+.wstage{display:block;perspective:1500px;padding:30px 0}
+.wrig{position:relative;aspect-ratio:16/11;transform-style:preserve-3d;transform:rotateY(-16deg) rotateX(7deg);transition:transform .25s ease-out}
+.wrig img{display:block}
+.lap{position:absolute;left:6%;top:6%;width:80%;border-radius:12px;overflow:hidden;background:#1b1b1f;box-shadow:-30px 50px 90px rgba(0,0,0,.65);transform:translateZ(40px)}
+.lap .bar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#26262c;font-size:12px;color:#9a9aa6}
+.lap .bar i{width:9px;height:9px;border-radius:50%;background:#55555f}
+.lap .bar span{margin-left:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lap>img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.mob{position:absolute;right:0;bottom:0;width:22%;border-radius:22px;padding:6px;background:#111;box-shadow:-20px 30px 60px rgba(0,0,0,.6);transform:translateZ(120px)}
+.mob img{border-radius:16px;width:100%}
+.wp1,.wp2{position:absolute;width:30%;border-radius:10px;border:4px solid #fff;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.wp1{left:-4%;bottom:-2%;transform:translateZ(90px) rotateZ(-4deg)}
+.wp2{right:10%;top:-8%;width:24%;transform:translateZ(-60px) rotateZ(5deg);opacity:.9}
 .film h2{font-size:clamp(34px,4.2vw,58px)}
 .flow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px calc(50% - 150px) 60px;perspective:1200px;scrollbar-width:none}
 .flow::-webkit-scrollbar{display:none}
@@ -123,7 +140,7 @@ form button:disabled{opacity:.6}
 @media(max-width:900px){.contact .in{grid-template-columns:minmax(0,1fr)}form{transform:none}}
 .contact h2{font-size:clamp(40px,5.6vw,84px);max-width:12ch;text-shadow:0 8px 30px rgba(0,0,40,.5)}
 footer{padding:26px max(5vw,16px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--soft)}
-@media(max-width:900px){.film .wrap,.reels .wrap,.proc .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}.svcs{grid-template-columns:minmax(0,1fr)}.iso{height:340px}.stack{width:240px;height:160px}.pl{font-size:20px}}
+@media(max-width:900px){.web .wrap,.film .wrap,.reels .wrap,.proc .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}.svcs{grid-template-columns:minmax(0,1fr)}.iso{height:340px}.stack{width:240px;height:160px}.pl{font-size:20px}}
 @media(max-width:600px){nav ul{margin-left:0;width:100%;gap:4px 16px;font-size:15px}.flow{padding-inline:calc(50% - 110px)}.flow figure{width:220px;margin:0 -20px}.floaters img:nth-child(n+4){display:none}.screen{transform:rotateY(-8deg) rotateX(4deg)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cube,.coin,.floaters img{animation:none}.cube{transform:rotateX(-18deg) rotateY(-30deg)}}
 </style>
@@ -131,7 +148,7 @@ footer{padding:26px max(5vw,16px);display:flex;justify-content:space-between;gap
 <body>
 <nav>
   <a class="logo" href="#top"><span class="dot"></span><span>pavan<b>.repo</b></span></a>
-  <ul><li><a href="#film">Film</a></li><li><a href="#carousels">Carousels</a></li><li><a href="#reels">Reels</a></li><li><a href="#services">Services</a></li><li><a href="#contact">Contact</a></li></ul>
+  <ul><li><a href="#film">Film</a></li><li><a href="#web">Web</a></li><li><a href="#carousels">Carousels</a></li><li><a href="#reels">Reels</a></li><li><a href="#services">Services</a></li><li><a href="#contact">Contact</a></li></ul>
 </nav>
 
 <header class="hero" id="top">
@@ -151,6 +168,23 @@ footer{padding:26px max(5vw,16px);display:flex;justify-content:space-between;gap
     <p style="margin-top:26px"><button class="btn solid" id="full" type="button">Play with sound</button></p>
   </div>
   <div class="stage"><div class="screen" id="scr"><video id="vid" src="assets/loop.mp4" poster="assets/poster.jpg" autoplay muted loop playsinline></video></div></div>
+</div></section>
+
+<section class="band web" id="web"><div class="wrap">
+  <div class="wtxt">
+    <div class="tag"><span class="dot"></span>Website</div>
+    <h2>Cozy Corner Café</h2>
+    <p class="sub">A 3D website for a café in Peerzadiguda, Hyderabad.</p>
+    <div class="ctas" style="margin-top:26px"><a class="btn solid" href="https://pavankumarmadupu.github.io/cozy-corner-cafe/" target="_blank" rel="noopener">Visit the site</a></div>
+  </div>
+  <a class="wstage" id="wstage" href="https://pavankumarmadupu.github.io/cozy-corner-cafe/" target="_blank" rel="noopener" aria-label="Open the Cozy Corner Café website">
+    <div class="wrig" id="wrig">
+      <img class="wp1" src="assets/cafe-ground.webp" alt="Cafe ground floor">
+      <img class="wp2" src="assets/cafe-upstairs.webp" alt="Cafe first floor">
+      <div class="lap"><div class="bar"><i></i><i></i><i></i><span>pavankumarmadupu.github.io/cozy-corner-cafe</span></div><img src="assets/cafe-desktop.webp" alt="Cozy Corner Café website home page with a 3D storefront"></div>
+      <div class="mob"><img src="assets/cafe-phone.webp" alt="Cozy Corner Café website on a phone"></div>
+    </div>
+  </a>
 </div></section>
 
 <section class="band" id="carousels" style="padding-bottom:20px"><div class="wrap fbar">
@@ -233,6 +267,7 @@ const L=[["sab4",4,6,34,70,0],["sab1",30,0,56,52,60],["sab3",52,40,46,42,120],["
 $("layers").innerHTML=L.map(l=>`<img src="${A(l[0])}" alt="Frame from the Sabarimala reel" loading="lazy" style="left:${l[1]}%;top:${l[2]}%;width:${l[3]}%;height:${l[4]}%;transform:translateZ(${l[5]}px)">`).join("");
 const tilt=(box,el,base,amt)=>{if(RM||!box)return;box.addEventListener("pointermove",e=>{const r=box.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=base(x*amt,-y*amt)});box.addEventListener("pointerleave",()=>el.style.transform="")};
 tilt($("depth"),$("layers"),(x,y)=>`rotateX(${8+y}deg) rotateY(${-16+x}deg)`,24);
+tilt($("web"),$("wrig"),(x,y)=>`rotateY(${-16+x}deg) rotateX(${7+y}deg)`,18);
 tilt($("film"),$("scr"),(x,y)=>`rotateY(${-14+x}deg) rotateX(${6+y}deg)`,16);
 tilt(document.querySelector(".phone"),$("ph"),(x,y)=>`rotateY(${18+x}deg) rotateX(${4+y}deg)`,20);
 const v=$("vid");
