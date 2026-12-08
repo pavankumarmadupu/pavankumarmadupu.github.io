@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>pavan.repo</title>
-<meta name="claude:search" content="A one-page portfolio site for an AI video maker, editor and analyst. A WebGL ring of carousel slides and a playing film open the page; below are a 3D tilted film screen, a a featured 3D cafe website shown on a laptop and phone, a cover-flow of carousels, layered reel frames, spinning image cubes for services, an isometric process stack, and a contact form beside an Instagram link. Dark night ground with chroma-key blue and a red record light.">
+<meta name="claude:search" content="A one-page portfolio site for an AI video maker, editor and analyst. A WebGL ring of carousel slides and a playing film open the page; below are a 3D tilted film screen, a two featured 3D cafe websites shown on a laptop and phone, a cover-flow of carousels, layered reel frames, spinning image cubes for services, an isometric process stack, and a contact form beside an Instagram link. Dark night ground with chroma-key blue and a red record light.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
@@ -61,6 +61,9 @@ nav ul a:hover{opacity:1}
 .web .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px;align-items:center}
 .web .tag{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:16px}
 .web h2{font-size:clamp(34px,4.2vw,58px)}
+.web.mini{background:radial-gradient(ellipse at 30% 50%,#1f3a2b 0%,#05071a 65%)}
+.web.mini .wrap{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.web.mini .wrig{transform:rotateY(16deg) rotateX(7deg)}
 .wstage{display:block;perspective:1500px;padding:30px 0}
 .wrig{position:relative;aspect-ratio:16/11;transform-style:preserve-3d;transform:rotateY(-16deg) rotateX(7deg);transition:transform .25s ease-out}
 .wrig img{display:block}
@@ -140,7 +143,7 @@ form button:disabled{opacity:.6}
 @media(max-width:900px){.contact .in{grid-template-columns:minmax(0,1fr)}form{transform:none}}
 .contact h2{font-size:clamp(40px,5.6vw,84px);max-width:12ch;text-shadow:0 8px 30px rgba(0,0,40,.5)}
 footer{padding:26px max(5vw,16px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--soft)}
-@media(max-width:900px){.web .wrap,.film .wrap,.reels .wrap,.proc .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}.svcs{grid-template-columns:minmax(0,1fr)}.iso{height:340px}.stack{width:240px;height:160px}.pl{font-size:20px}}
+@media(max-width:900px){.web.mini .wrap{grid-template-columns:minmax(0,1fr)}.web.mini .wtxt{order:-1}.web .wrap,.film .wrap,.reels .wrap,.proc .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}.svcs{grid-template-columns:minmax(0,1fr)}.iso{height:340px}.stack{width:240px;height:160px}.pl{font-size:20px}}
 @media(max-width:600px){nav ul{margin-left:0;width:100%;gap:4px 16px;font-size:15px}.flow{padding-inline:calc(50% - 110px)}.flow figure{width:220px;margin:0 -20px}.floaters img:nth-child(n+4){display:none}.screen{transform:rotateY(-8deg) rotateX(4deg)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cube,.coin,.floaters img{animation:none}.cube{transform:rotateX(-18deg) rotateY(-30deg)}}
 </style>
@@ -185,6 +188,23 @@ footer{padding:26px max(5vw,16px);display:flex;justify-content:space-between;gap
       <div class="mob"><img src="assets/cafe-phone.webp" alt="Cozy Corner Café website on a phone"></div>
     </div>
   </a>
+</div></section>
+
+<section class="band web mini" id="web2"><div class="wrap">
+  <a class="wstage" href="https://pavankumarmadupu.github.io/mini-alley-pally/" target="_blank" rel="noopener" aria-label="Open the Mini Alley Pally website">
+    <div class="wrig" id="wrig2">
+      <img class="wp1" src="assets/mini-kiosk.webp" alt="Mini Alley Pally kiosk counter">
+      <img class="wp2" src="assets/mini-signwall.webp" alt="Mini Alley Pally hedge sign wall">
+      <div class="lap"><div class="bar"><i></i><i></i><i></i><span>pavankumarmadupu.github.io/mini-alley-pally</span></div><img src="assets/mini-desktop.webp" alt="Mini Alley Pally website home page with a 3D kiosk beside a pickleball court" loading="lazy"></div>
+      <div class="mob"><img src="assets/mini-phone.webp" alt="Mini Alley Pally website on a phone" loading="lazy"></div>
+    </div>
+  </a>
+  <div class="wtxt">
+    <div class="tag"><span class="dot"></span>Website</div>
+    <h2>Mini Alley Pally</h2>
+    <p class="sub">A 3D website for a café kiosk at a pickleball court in Parvathapur, Hyderabad.</p>
+    <div class="ctas" style="margin-top:26px"><a class="btn solid" href="https://pavankumarmadupu.github.io/mini-alley-pally/" target="_blank" rel="noopener">Visit the site</a></div>
+  </div>
 </div></section>
 
 <section class="band" id="carousels" style="padding-bottom:20px"><div class="wrap fbar">
@@ -268,6 +288,7 @@ $("layers").innerHTML=L.map(l=>`<img src="${A(l[0])}" alt="Frame from the Sabari
 const tilt=(box,el,base,amt)=>{if(RM||!box)return;box.addEventListener("pointermove",e=>{const r=box.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=base(x*amt,-y*amt)});box.addEventListener("pointerleave",()=>el.style.transform="")};
 tilt($("depth"),$("layers"),(x,y)=>`rotateX(${8+y}deg) rotateY(${-16+x}deg)`,24);
 tilt($("web"),$("wrig"),(x,y)=>`rotateY(${-16+x}deg) rotateX(${7+y}deg)`,18);
+tilt($("web2"),$("wrig2"),(x,y)=>`rotateY(${16+x}deg) rotateX(${7+y}deg)`,18);
 tilt($("film"),$("scr"),(x,y)=>`rotateY(${-14+x}deg) rotateX(${6+y}deg)`,16);
 tilt(document.querySelector(".phone"),$("ph"),(x,y)=>`rotateY(${18+x}deg) rotateX(${4+y}deg)`,20);
 const v=$("vid");
