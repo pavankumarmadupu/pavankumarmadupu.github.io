@@ -59,11 +59,16 @@ nav ul a:hover{opacity:1}
 .film .sub{color:#dfe5ff}
 .web{background:radial-gradient(ellipse at 70% 50%,#3a2418 0%,#05071a 65%)}
 .web .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px;align-items:center}
+.web.alt{background:radial-gradient(ellipse at 30% 50%,#26331a 0%,#05071a 65%);padding-top:0}
+.web.alt .wrap{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.web.alt .wstage{order:-1}
+.web.alt .wrig{transform:rotateY(16deg) rotateX(7deg)}
+.web.alt .lap{left:14%}
+.web.alt .mob{right:auto;left:0}
+.web.alt .wp1{left:auto;right:-4%}
+.web.alt .wp2{right:auto;left:8%}
 .web .tag{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:16px}
 .web h2{font-size:clamp(34px,4.2vw,58px)}
-.web.mini{background:radial-gradient(ellipse at 30% 50%,#1f3a2b 0%,#05071a 65%)}
-.web.mini .wrap{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
-.web.mini .wrig{transform:rotateY(16deg) rotateX(7deg)}
 .wstage{display:block;perspective:1500px;padding:30px 0}
 .wrig{position:relative;aspect-ratio:16/11;transform-style:preserve-3d;transform:rotateY(-16deg) rotateX(7deg);transition:transform .25s ease-out}
 .wrig img{display:block}
@@ -143,7 +148,7 @@ form button:disabled{opacity:.6}
 @media(max-width:900px){.contact .in{grid-template-columns:minmax(0,1fr)}form{transform:none}}
 .contact h2{font-size:clamp(40px,5.6vw,84px);max-width:12ch;text-shadow:0 8px 30px rgba(0,0,40,.5)}
 footer{padding:26px max(5vw,16px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--soft)}
-@media(max-width:900px){.web.mini .wrap{grid-template-columns:minmax(0,1fr)}.web.mini .wtxt{order:-1}.web .wrap,.film .wrap,.reels .wrap,.proc .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}.svcs{grid-template-columns:minmax(0,1fr)}.iso{height:340px}.stack{width:240px;height:160px}.pl{font-size:20px}}
+@media(max-width:900px){.web.alt .wstage{order:0}.web.alt .wrap,.web .wrap,.film .wrap,.reels .wrap,.proc .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}.svcs{grid-template-columns:minmax(0,1fr)}.iso{height:340px}.stack{width:240px;height:160px}.pl{font-size:20px}}
 @media(max-width:600px){nav ul{margin-left:0;width:100%;gap:4px 16px;font-size:15px}.flow{padding-inline:calc(50% - 110px)}.flow figure{width:220px;margin:0 -20px}.floaters img:nth-child(n+4){display:none}.screen{transform:rotateY(-8deg) rotateX(4deg)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cube,.coin,.floaters img{animation:none}.cube{transform:rotateX(-18deg) rotateY(-30deg)}}
 </style>
@@ -190,21 +195,21 @@ footer{padding:26px max(5vw,16px);display:flex;justify-content:space-between;gap
   </a>
 </div></section>
 
-<section class="band web mini" id="web2"><div class="wrap">
-  <a class="wstage" href="https://pavankumarmadupu.github.io/mini-alley-pally/" target="_blank" rel="noopener" aria-label="Open the Mini Alley Pally website">
-    <div class="wrig" id="wrig2">
-      <img class="wp1" src="assets/mini-kiosk.webp" alt="Mini Alley Pally kiosk counter">
-      <img class="wp2" src="assets/mini-signwall.webp" alt="Mini Alley Pally hedge sign wall">
-      <div class="lap"><div class="bar"><i></i><i></i><i></i><span>pavankumarmadupu.github.io/mini-alley-pally</span></div><img src="assets/mini-desktop.webp" alt="Mini Alley Pally website home page with a 3D kiosk beside a pickleball court" loading="lazy"></div>
-      <div class="mob"><img src="assets/mini-phone.webp" alt="Mini Alley Pally website on a phone" loading="lazy"></div>
-    </div>
-  </a>
+<section class="band web alt" id="web2"><div class="wrap">
   <div class="wtxt">
     <div class="tag"><span class="dot"></span>Website</div>
     <h2>Mini Alley Pally</h2>
-    <p class="sub">A 3D website for a café kiosk at a pickleball court in Parvathapur, Hyderabad.</p>
+    <p class="sub">A 3D website for the café inside Pickleball Central, Parvathapur.</p>
     <div class="ctas" style="margin-top:26px"><a class="btn solid" href="https://pavankumarmadupu.github.io/mini-alley-pally/" target="_blank" rel="noopener">Visit the site</a></div>
   </div>
+  <a class="wstage" id="wstage2" href="https://pavankumarmadupu.github.io/mini-alley-pally/" target="_blank" rel="noopener" aria-label="Open the Mini Alley Pally website">
+    <div class="wrig" id="wrig2">
+      <img class="wp1" src="assets/map-kiosk.webp" alt="Mini Alley Pally kiosk">
+      <img class="wp2" src="assets/map-barista.webp" alt="Mini Alley Pally counter">
+      <div class="lap"><div class="bar"><i></i><i></i><i></i><span>pavankumarmadupu.github.io/mini-alley-pally</span></div><img src="assets/map-desktop.webp" alt="Mini Alley Pally website home page with a 3D kiosk beside a floodlit court"></div>
+      <div class="mob"><img src="assets/map-phone.webp" alt="Mini Alley Pally website on a phone"></div>
+    </div>
+  </a>
 </div></section>
 
 <section class="band" id="carousels" style="padding-bottom:20px"><div class="wrap fbar">
